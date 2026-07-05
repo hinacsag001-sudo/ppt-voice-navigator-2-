@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PPT Voice Navigator</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>🎙️ PPT Voice Navigator</h1>
+    <span id="status-pill" class="pill pill-idle">Idle</span>
+  </header>
+
+  <main>
+    <!-- Step 1: Upload -->
+    <section id="setup-panel" class="panel">
+      <h2>1. Upload your presentation</h2>
+      <input type="file" id="pptx-input" accept=".pptx" />
+      <div id="upload-msg" class="msg"></div>
+
+      <h2>2. Choose your wake keyword</h2>
+      <div class="row">
+        <input type="text" id="keyword-input" placeholder="e.g. activate" disabled />
+        <button id="save-keyword-btn" disabled>Save Keyword</button>
+      </div>
+      <div id="keyword-msg" class="msg"></div>
+
+      <h2>3. Start presenting</h2>
+      <button id="start-btn" disabled>▶ Start Voice Control</button>
+      <button id="stop-btn" disabled>■ Stop</button>
+      <button id="presenter-btn" disabled>🖥 Presenter Mode</button>
+    </section>
+
+    <!-- Slide viewer -->
+    <section id="viewer-panel" class="panel hidden">
+      <div class="slide-wrap">
+        <img id="slide-image" src="" alt="Slide" />
+        <div id="presenter-overlay" class="presenter-overlay">
+          <span id="presenter-dot" class="presenter-dot"></span>
+          <span id="presenter-overlay-text">Listening for keyword…</span>
+        </div>
+        <button id="exit-presenter-btn" class="exit-presenter-btn" title="Exit Presenter Mode (Esc)">✕</button>
+      </div>
+      <div class="slide-controls">
+        <button id="prev-btn">⟨ Prev</button>
+        <span id="slide-counter">Slide 0 / 0</span>
+        <button id="next-btn">Next ⟩</button>
+      </div>
+    </section>
+
+    <!-- Live transcript / debug panel -->
+    <section class="panel">
+      <h2>Voice Log</h2>
+      <div id="mode-indicator" class="mode-indicator mode-listening">
+        Listening for keyword…
+      </div>
+      <div id="transcript-log" class="transcript-log"></div>
+      <p class="hint">
+        Commands after keyword: <strong>next slide</strong>, <strong>previous slide</strong>,
+        <strong>go to slide N</strong>, <strong>first slide</strong>, <strong>last slide</strong>, <strong>stop</strong>.
+      </p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
